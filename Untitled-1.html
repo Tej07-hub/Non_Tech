@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tejas Rajendra Bhansali — Portfolio</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#f8fafc',
+              ink: '#0f172a',
+              muted: '#475569',
+              indigo: '#4f46e5',
+              indigoDark: '#4338ca',
+              blue: '#2563eb',
+            },
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
+            hover: '0 20px 40px -12px rgba(79, 70, 229, 0.16)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Base typography & smooth scrollbar */
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Hero Floating Shapes */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(4deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(16px) rotate(-4deg); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 9s ease-in-out infinite;
+    }
+    .animate-float-reverse {
+      animation: floatReverse 11s ease-in-out infinite;
+    }
+
+    /* Typing Cursor Blink */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.05em;
+      background-color: #4f46e5;
+      margin-left: 3px;
+      vertical-align: -0.14em;
+      animation: blink 0.9s infinite;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+
+    /* Navbar Glassmorphism on Scroll */
+    #navbar.scrolled {
+      background-color: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.07);
+      border-bottom-color: rgba(226, 232, 240, 0.9);
+    }
+
+    /* Filter Card Transition */
+    .service-card {
+      transition: opacity 0.3s ease, transform 0.35s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .service-card.hidden-card {
+      display: none;
+    }
+
+    /* Toast Notification */
+    #toast {
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-800">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 border-b border-transparent transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white font-heading font-extrabold text-sm flex items-center justify-center shadow-md shadow-indigo-200 group-hover:scale-105 transition-transform">
+            TB
+          </div>
+          <span class="font-heading font-bold text-lg text-brand-ink tracking-tight">
+            Tejas <span class="text-brand-indigo">Bhansali</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="#about" class="px-3.5 py-2 rounded-full text-sm font-medium text-brand-muted hover:text-brand-indigo hover:bg-indigo-50/70 transition-colors">About</a>
+          <a href="#services" class="px-3.5 py-2 rounded-full text-sm font-medium text-brand-muted hover:text-brand-indigo hover:bg-indigo-50/70 transition-colors">Services</a>
+          <a href="#leadership" class="px-3.5 py-2 rounded-full text-sm font-medium text-brand-muted hover:text-brand-indigo hover:bg-indigo-50/70 transition-colors">Leadership</a>
+          <a href="#skills" class="px-3.5 py-2 rounded-full text-sm font-medium text-brand-muted hover:text-brand-indigo hover:bg-indigo-50/70 transition-colors">Skills</a>
+          <a href="#reviews" class="px-3.5 py-2 rounded-full text-sm font-medium text-brand-muted hover:text-brand-indigo hover:bg-indigo-50/70 transition-colors">Reviews</a>
+          <a href="#contact" class="ml-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-brand-indigo hover:bg-brand-indigoDark shadow-md shadow-indigo-200 hover:-translate-y-0.5 transition-all">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle navigation menu" class="md:hidden p-2.5 rounded-xl text-brand-ink hover:bg-slate-100 transition-colors">
+          <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+          <i data-lucide="x" id="close-icon" class="w-6 h-6 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white/95 backdrop-blur-lg border-t border-slate-100 shadow-lg">
+      <div class="px-4 py-4 space-y-1">
+        <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-brand-ink hover:bg-indigo-50 hover:text-brand-indigo">About</a>
+        <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-brand-ink hover:bg-indigo-50 hover:text-brand-indigo">Services</a>
+        <a href="#leadership" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-brand-ink hover:bg-indigo-50 hover:text-brand-indigo">Leadership</a>
+        <a href="#skills" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-brand-ink hover:bg-indigo-50 hover:text-brand-indigo">Skills</a>
+        <a href="#reviews" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-brand-ink hover:bg-indigo-50 hover:text-brand-indigo">Reviews</a>
+        <a href="#contact" class="mobile-link block mt-2 px-4 py-3 rounded-xl text-sm font-semibold text-center text-white bg-brand-indigo hover:bg-brand-indigoDark">Contact Me</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden bg-gradient-to-b from-white via-slate-50 to-brand-bg">
+    <!-- Subtle Floating Geometric Shapes -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="animate-float-slow absolute -top-16 -right-16 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-indigo-100/60 blur-3xl"></div>
+      <div class="animate-float-reverse absolute top-32 -left-20 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-blue-100/60 blur-3xl"></div>
+      <div class="animate-float-slow absolute bottom-10 right-[12%] hidden sm:block w-16 h-16 rounded-2xl border border-indigo-200/80 bg-white/60 rotate-12 shadow-sm"></div>
+      <div class="animate-float-reverse absolute top-44 left-[8%] hidden sm:block w-12 h-12 rounded-full border border-blue-200/80 bg-white/60 shadow-sm"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center">
+        <!-- Greeting Pill -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs sm:text-sm font-semibold mb-6 shadow-sm">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          </span>
+          Open for Opportunities &amp; Freelance Projects
+        </div>
+
+        <!-- Main Heading -->
+        <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-ink tracking-tight leading-[1.12]">
+          Hi, I'm <span class="bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent">Tejas Rajendra Bhansali</span>
+        </h1>
+
+        <!-- Typing Role Subtitle -->
+        <div class="mt-5 h-8 sm:h-10 flex items-center justify-center">
+          <p class="font-heading text-lg sm:text-2xl font-bold text-slate-700">
+            <span id="typing-text"></span><span class="typing-cursor" aria-hidden="true"></span>
+          </p>
+        </div>
+
+        <!-- Short Intro -->
+        <p class="mt-5 text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl mx-auto">
+          Freelance designer, student leader, and creative communicator. Serving as
+          <strong class="text-brand-ink font-semibold">President of CodeClub</strong> (leading a team of 25),
+          <strong class="text-brand-ink font-semibold">GDG Campus Lead</strong>, and proudly representing India at the
+          <strong class="text-brand-ink font-semibold">Science Summit (2025 &amp; 2026)</strong>.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-brand-indigo text-white font-semibold text-sm shadow-lg shadow-indigo-200 hover:bg-brand-indigoDark hover:-translate-y-0.5 transition-all">
+            <span>Explore My Work</span>
+            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-brand-ink font-semibold text-sm border border-slate-200 shadow-sm hover:border-indigo-300 hover:text-brand-indigo hover:-translate-y-0.5 transition-all">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            <span>Get In Touch</span>
+          </a>
+        </div>
+
+        <!-- Quick Contact Strip -->
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-brand-muted">
+          <a href="tel:+917498796654" class="inline-flex items-center gap-1.5 hover:text-brand-indigo transition-colors">
+            <i data-lucide="phone" class="w-4 h-4 text-brand-indigo"></i>
+            <span>+91 7498796654</span>
+          </a>
+          <span class="hidden sm:inline text-slate-300">•</span>
+          <a href="mailto:tejasbhansali01@gmail.com" class="inline-flex items-center gap-1.5 hover:text-brand-indigo transition-colors">
+            <i data-lucide="mail" class="w-4 h-4 text-brand-indigo"></i>
+            <span>tejasbhansali01@gmail.com</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Animated Stat Counters -->
+      <div class="reveal mt-14 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto">
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-soft text-center hover:shadow-hover hover:-translate-y-1 transition-all">
+          <div class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-indigo">
+            <span class="counter" data-target="25" data-suffix="+">0</span>
+          </div>
+          <p class="mt-1.5 text-xs sm:text-sm font-medium text-brand-muted">Team Members Led<br class="hidden sm:inline" /> (CodeClub)</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-soft text-center hover:shadow-hover hover:-translate-y-1 transition-all">
+          <div class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-blue">
+            <span class="counter" data-target="2" data-suffix="×">0</span>
+          </div>
+          <p class="mt-1.5 text-xs sm:text-sm font-medium text-brand-muted">Science Summit<br class="hidden sm:inline" /> India Rep (2025, 2026)</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-soft text-center hover:shadow-hover hover:-translate-y-1 transition-all">
+          <div class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-indigo">
+            <span class="counter" data-target="8.59" data-decimals="2">0</span>
+          </div>
+          <p class="mt-1.5 text-xs sm:text-sm font-medium text-brand-muted">Last Semester<br class="hidden sm:inline" /> SGPA</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-soft text-center hover:shadow-hover hover:-translate-y-1 transition-all">
+          <div class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-blue">
+            <span class="counter" data-target="4">0</span>
+          </div>
+          <p class="mt-1.5 text-xs sm:text-sm font-medium text-brand-muted">Languages Spoken<br class="hidden sm:inline" /> (Read &amp; Write)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT & EDUCATION ==================== -->
+  <section id="about" class="py-16 sm:py-24 bg-white border-y border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-50 text-brand-indigo text-xs font-semibold uppercase tracking-wider mb-3">
+          About Me
+        </span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-ink tracking-tight">
+          Driven by Creativity &amp; Leadership
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Professional Summary & Languages -->
+        <div class="reveal lg:col-span-7 bg-brand-bg rounded-3xl p-7 sm:p-9 border border-slate-200/80 shadow-soft">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+              <i data-lucide="user-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-heading text-xl sm:text-2xl font-bold text-brand-ink">Professional Summary</h3>
+          </div>
+
+          <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+            Enthusiastic and responsible fresher seeking a non-technical position where I can contribute to the
+            organisation's growth and build a long-term career. I bring freelance design experience and student
+            leadership as President of CodeClub, where I led a team of 25 students and organised multiple programmes.
+            I want to apply my communication, teamwork, persuasion and problem-solving skills, learn from experienced
+            professionals and take on greater responsibility.
+          </p>
+
+          <!-- Languages -->
+          <div class="mt-7 pt-6 border-t border-slate-200/80">
+            <p class="text-xs font-semibold uppercase tracking-wider text-brand-muted mb-3.5 flex items-center gap-2">
+              <i data-lucide="languages" class="w-4 h-4 text-brand-indigo"></i>
+              <span>Languages (Read, Write &amp; Speak)</span>
+            </p>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-4 py-2 rounded-full bg-white border border-slate-200 text-sm font-semibold text-brand-ink shadow-sm">English</span>
+              <span class="px-4 py-2 rounded-full bg-white border border-slate-200 text-sm font-semibold text-brand-ink shadow-sm">Hindi</span>
+              <span class="px-4 py-2 rounded-full bg-white border border-slate-200 text-sm font-semibold text-brand-ink shadow-sm">Marathi</span>
+              <span class="px-4 py-2 rounded-full bg-white border border-slate-200 text-sm font-semibold text-brand-ink shadow-sm">Marwadi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education Timeline Card -->
+        <div class="reveal delay-100 lg:col-span-5 bg-white rounded-3xl p-7 sm:p-9 border border-indigo-100 shadow-soft">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-11 h-11 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-sm">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-heading text-xl sm:text-2xl font-bold text-brand-ink">Education</h3>
+          </div>
+
+          <div class="relative pl-6 border-l-2 border-indigo-100 space-y-6">
+            <!-- Item 1 -->
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-brand-indigo ring-4 ring-indigo-50"></span>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-brand-indigo text-xs font-semibold mb-1.5">
+                Expected 2027
+              </span>
+              <h4 class="font-heading font-bold text-brand-ink text-base">B.E. Computer Engineering</h4>
+              <p class="text-sm text-brand-muted mt-0.5">
+                SNJB College of Engineering, Chandwad (Savitribai Phule Pune University)
+              </p>
+              <div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+                <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                SGPA: 8.59 (last semester)
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-blue-400 ring-4 ring-blue-50"></span>
+              <h4 class="font-heading font-bold text-brand-ink text-base">Class 12 (HSC)</h4>
+              <p class="text-sm text-brand-muted mt-0.5">Score: <strong class="text-brand-ink">54%</strong></p>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-300 ring-4 ring-slate-100"></span>
+              <h4 class="font-heading font-bold text-brand-ink text-base">Class 10 (SSC)</h4>
+              <p class="text-sm text-brand-muted mt-0.5">Score: <strong class="text-brand-ink">94%</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES & FEATURED WORK ==================== -->
+  <section id="services" class="py-16 sm:py-24 bg-brand-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-50 text-brand-indigo text-xs font-semibold uppercase tracking-wider mb-3">
+          Services &amp; Work
+        </span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-ink tracking-tight">
+          What I Create &amp; Deliver
+        </h2>
+        <p class="mt-3 text-brand-muted text-sm sm:text-base">
+          Freelance design, organizational presentations, AI videos, and social media solutions crafted with precision.
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="reveal flex flex-wrap items-center justify-center gap-2.5 mb-10" role="tablist" aria-label="Filter services">
+        <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold bg-brand-indigo text-white shadow-md shadow-indigo-200 transition-all">
+          All
+        </button>
+        <button data-filter="design" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-brand-muted border border-slate-200 hover:border-indigo-300 hover:text-brand-indigo transition-all">
+          Design &amp; Events
+        </button>
+        <button data-filter="presentations" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-brand-muted border border-slate-200 hover:border-indigo-300 hover:text-brand-indigo transition-all">
+          Presentations &amp; AI
+        </button>
+        <button data-filter="social" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-brand-muted border border-slate-200 hover:border-indigo-300 hover:text-brand-indigo transition-all">
+          Social Media
+        </button>
+      </div>
+
+      <!-- 6 Service Cards Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <article data-category="design" class="service-card reveal bg-white rounded-3xl p-7 border border-slate-200/80 shadow-soft hover:shadow-hover hover:-translate-y-1 hover:border-indigo-200 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-pink-50 text-pink-600 flex items-center justify-center mb-5">
+            <i data-lucide="heart" class="w-6 h-6"></i>
+          </div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-1.5">Design &amp; Events</span>
+          <h3 class="font-heading text-xl font-bold text-brand-ink">Complete Wedding Design Suite</h3>
+          <p class="mt-2.5 text-sm text-brand-muted leading-relaxed flex-grow">
+            Managed the complete design department work for a wedding — invites, itineraries, signage, and cohesive event branding.
+          </p>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+            <span class="text-slate-500">Client</span>
+            <span class="px-3 py-1 rounded-full bg-indigo-50 text-brand-indigo">Saloni Jain</span>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-category="design" class="service-card reveal delay-100 bg-white rounded-3xl p-7 border border-slate-200/80 shadow-soft hover:shadow-hover hover:-translate-y-1 hover:border-indigo-200 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-5">
+            <i data-lucide="megaphone" class="w-6 h-6"></i>
+          </div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-1.5">Design &amp; Events</span>
+          <h3 class="font-heading text-xl font-bold text-brand-ink">Advertising &amp; Promotional Campaigns</h3>
+          <p class="mt-2.5 text-sm text-brand-muted leading-relaxed flex-grow">
+            Created high-impact advertisements and promotional visuals in Canva for various companies to boost brand visibility.
+          </p>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+            <span class="text-slate-500">Scope</span>
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700">Various Companies</span>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-category="presentations" class="service-card reveal delay-200 bg-white rounded-3xl p-7 border border-slate-200/80 shadow-soft hover:shadow-hover hover:-translate-y-1 hover:border-indigo-200 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-5">
+            <i data-lucide="presentation" class="w-6 h-6"></i>
+          </div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-1.5">Presentations &amp; AI</span>
+          <h3 class="font-heading text-xl font-bold text-brand-ink">Organizational PPT &amp; Pitch Decks</h3>
+          <p class="mt-2.5 text-sm text-brand-muted leading-relaxed flex-grow">
+            Structured, visually compelling PowerPoint and Google Slides decks designed for clear, persuasive organizational storytelling.
+          </p>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+            <span class="text-slate-500">Client</span>
+            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700">Rohit Gadiya</span>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article data-category="presentations" class="service-card reveal bg-white rounded-3xl p-7 border border-slate-200/80 shadow-soft hover:shadow-hover hover:-translate-y-1 hover:border-indigo-200 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center mb-5">
+            <i data-lucide="sparkles" class="w-6 h-6"></i>
+          </div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-1.5">Presentations &amp; AI</span>
+          <h3 class="font-heading text-xl font-bold text-brand-ink">AI Video Creation</h3>
+          <p class="mt-2.5 text-sm text-brand-muted leading-relaxed flex-grow">
+            Modern AI-assisted videos and engaging visual edits crafted for organizations, brands, and impactful presentations.
+          </p>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+            <span class="text-slate-500">Client</span>
+            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700">Rohit Gadiya</span>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article data-category="social" class="service-card reveal delay-100 bg-white rounded-3xl p-7 border border-slate-200/80 shadow-soft hover:shadow-hover hover:-translate-y-1 hover:border-indigo-200 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-5">
+            <i data-lucide="clapperboard" class="w-6 h-6"></i>
+          </div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-rose-600 mb-1.5">Social Media</span>
+          <h3 class="font-heading text-xl font-bold text-brand-ink">Instagram Reels &amp; Video Editing</h3>
+          <p class="mt-2.5 text-sm text-brand-muted leading-relaxed flex-grow">
+            Fast-paced, trend-aligned Instagram Reels edited in VN Video Editor to capture attention and maximize audience engagement.
+          </p>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+            <span class="text-slate-500">Client</span>
+            <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700">Kalpana Jadhav</span>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article data-category="social" class="service-card reveal delay-200 bg-white rounded-3xl p-7 border border-slate-200/80 shadow-soft hover:shadow-hover hover:-translate-y-1 hover:border-indigo-200 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5">
+            <i data-lucide="instagram" class="w-6 h-6"></i>
+          </div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-rose-600 mb-1.5">Social Media</span>
+          <h3 class="font-heading text-xl font-bold text-brand-ink">Instagram Page Handling</h3>
+          <p class="mt-2.5 text-sm text-brand-muted leading-relaxed flex-grow">
+            End-to-end content planning, cohesive visual aesthetics, consistent posting schedules, and social media management.
+          </p>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+            <span class="text-slate-500">Client</span>
+            <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700">Kalpana Jadhav</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LEADERSHIP & ACTIVITIES ==================== -->
+  <section id="leadership" class="py-16 sm:py-24 bg-white border-y border-slate-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-50 text-brand-indigo text-xs font-semibold uppercase tracking-wider mb-3">
+          Leadership &amp; Activities
+        </span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-ink tracking-tight">
+          Leading Teams &amp; Communities
+        </h2>
+      </div>
+
+      <div class="relative pl-6 sm:pl-10 border-l-2 border-indigo-100 space-y-8">
+        <!-- Item 1 -->
+        <div class="reveal relative bg-brand-bg rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-soft hover:border-indigo-200 transition-colors">
+          <span class="absolute -left-[33px] sm:-left-[49px] top-7 w-4 h-4 rounded-full bg-brand-indigo ring-4 ring-indigo-100"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-brand-ink">President, CodeClub — SNJB COE</h3>
+            <span class="px-3 py-1 rounded-full bg-indigo-100/80 text-indigo-800 text-xs font-semibold">2025–26</span>
+          </div>
+          <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+            Led and managed a team of 25 students; coordinated and organised multiple programmes, workshops, and student events.
+          </p>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="reveal delay-100 relative bg-brand-bg rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-soft hover:border-indigo-200 transition-colors">
+          <span class="absolute -left-[33px] sm:-left-[49px] top-7 w-4 h-4 rounded-full bg-blue-600 ring-4 ring-blue-100"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-brand-ink">Lead, Google Developer Groups — SNJB COE</h3>
+            <span class="px-3 py-1 rounded-full bg-blue-100/80 text-blue-800 text-xs font-semibold">2025</span>
+          </div>
+          <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+            Held a key leadership position in the campus student developer community, fostering collaboration and growth.
+          </p>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="reveal delay-200 relative bg-brand-bg rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-soft hover:border-indigo-200 transition-colors">
+          <span class="absolute -left-[33px] sm:-left-[49px] top-7 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-emerald-100"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-brand-ink">Science Summit — Represented India</h3>
+            <span class="px-3 py-1 rounded-full bg-emerald-100/80 text-emerald-800 text-xs font-semibold">2025, 2026</span>
+          </div>
+          <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+            Proudly represented India at the Science Summit across two consecutive editions (2025 and 2026).
+          </p>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="reveal delay-300 relative bg-brand-bg rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-soft hover:border-indigo-200 transition-colors">
+          <span class="absolute -left-[33px] sm:-left-[49px] top-7 w-4 h-4 rounded-full bg-violet-500 ring-4 ring-violet-100"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-brand-ink">Project Team Lead</h3>
+            <span class="px-3 py-1 rounded-full bg-violet-100/80 text-violet-800 text-xs font-semibold">Innovation</span>
+          </div>
+          <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+            Led the project team working on a copyright and patent initiative, overseeing planning, coordination, and execution.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SKILLS & CERTIFICATIONS ==================== -->
+  <section id="skills" class="py-16 sm:py-24 bg-brand-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-50 text-brand-indigo text-xs font-semibold uppercase tracking-wider mb-3">
+          Skills &amp; Credentials
+        </span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-ink tracking-tight">
+          Capabilities &amp; Certifications
+        </h2>
+      </div>
+
+      <!-- Categorized Skill Cards -->
+      <div class="grid md:grid-cols-2 gap-6 mb-12">
+        <!-- Leadership & Management -->
+        <div class="reveal bg-white rounded-3xl p-7 border border-slate-200/80 shadow-soft">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-brand-indigo flex items-center justify-center">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-heading text-lg font-bold text-brand-ink">Leadership &amp; Management</h3>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-2 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 hover:border-indigo-300 hover:text-brand-indigo transition-colors">Team Leadership</span>
+            <span class="px-3.5 py-2 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 hover:border-indigo-300 hover:text-brand-indigo transition-colors">Team Management</span>
+            <span class="px-3.5 py-2 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 hover:border-indigo-300 hover:text-brand-indigo transition-colors">Event Coordination</span>
+            <span class="px-3.5 py-2 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 hover:border-indigo-300 hover:text-brand-indigo transition-colors">Motivating Others</span>
+          </div>
+        </div>
+
+        <!-- Soft Skills -->
+        <div class="reveal delay-100 bg-white rounded-3xl p-7 border border-slate-200/80 shadow-soft">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
+              <i data-lucide="message-square-heart" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-heading text-lg font-bold text-brand-ink">Soft Skills</h3>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-2 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 hover:border-blue-300 hover:text-brand-blue transition-colors">Communication</span>
+            <span class="px-3.5 py-2 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 hover:border-blue-300 hover:text-brand-blue transition-colors">Teamwork</span>
+            <span class="px-3.5 py-2 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 hover:border-blue-300 hover:text-brand-blue transition-colors">Persuasion</span>
+            <span class="px-3.5 py-2 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 hover:border-blue-300 hover:text-brand-blue transition-colors">Problem Solving</span>
+            <span class="px-3.5 py-2 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 hover:border-blue-300 hover:text-brand-blue transition-colors">Analysis</span>
+          </div>
+        </div>
+
+        <!-- Design & Creative Tools -->
+        <div class="reveal bg-white rounded-3xl p-7 border border-slate-200/80 shadow-soft">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center">
+              <i data-lucide="palette" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-heading text-lg font-bold text-brand-ink">Design &amp; Creative Tools</h3>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-2 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 hover:border-pink-300 hover:text-pink-600 transition-colors">Graphic Design</span>
+            <span class="px-3.5 py-2 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 hover:border-pink-300 hover:text-pink-600 transition-colors">Canva</span>
+            <span class="px-3.5 py-2 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 hover:border-pink-300 hover:text-pink-600 transition-colors">VN Video Editor</span>
+          </div>
+        </div>
+
+        <!-- Office & Documentation -->
+        <div class="reveal delay-100 bg-white rounded-3xl p-7 border border-slate-200/80 shadow-soft">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="file-text" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-heading text-lg font-bold text-brand-ink">Office &amp; Documentation</h3>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-2 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 hover:border-emerald-300 hover:text-emerald-600 transition-colors">MS PowerPoint</span>
+            <span class="px-3.5 py-2 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 hover:border-emerald-300 hover:text-emerald-600 transition-colors">MS Word</span>
+            <span class="px-3.5 py-2 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 hover:border-emerald-300 hover:text-emerald-600 transition-colors">Google Sheets</span>
+            <span class="px-3.5 py-2 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 hover:border-emerald-300 hover:text-emerald-600 transition-colors">Google Slides</span>
+            <span class="px-3.5 py-2 rounded-full bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 hover:border-emerald-300 hover:text-emerald-600 transition-colors">LaTeX</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div class="reveal grid md:grid-cols-2 gap-6">
+        <div class="bg-gradient-to-br from-white to-indigo-50/40 rounded-3xl p-6 sm:p-7 border border-indigo-100 shadow-soft flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="badge-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-brand-indigo">Certification</span>
+            <h3 class="font-heading text-lg font-bold text-brand-ink mt-0.5">BARCLAYS: LifeSkills Programme</h3>
+            <p class="text-sm text-brand-muted mt-1">GTT Foundation</p>
+            <p class="text-xs font-semibold text-slate-500 mt-2">22 July 2026</p>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-white to-blue-50/40 rounded-3xl p-6 sm:p-7 border border-blue-100 shadow-soft flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="cpu" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue">Certification</span>
+            <h3 class="font-heading text-lg font-bold text-brand-ink mt-0.5">C-DAC ACTS: Artificial Intelligence Bootcamp</h3>
+            <p class="text-sm text-brand-muted mt-1">FutureSkills</p>
+            <p class="text-xs font-semibold text-slate-500 mt-2">6 October 2025</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CLIENT REVIEWS ==================== -->
+  <section id="reviews" class="py-16 sm:py-24 bg-white border-y border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-50 text-brand-indigo text-xs font-semibold uppercase tracking-wider mb-3">
+          Client Reviews
+        </span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-ink tracking-tight">
+          Trusted by Clients &amp; Organisations
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Review 1: Saloni Jain -->
+        <div class="reveal bg-brand-bg rounded-3xl p-7 border border-slate-200/80 shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all flex flex-col">
+          <div class="flex items-center gap-1 text-amber-400 mb-4" aria-label="5 out of 5 stars">
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed flex-grow">
+            "Tejas handled the entire design department for our wedding effortlessly. From invitations to event signage,
+            every detail looked elegant, cohesive, and was delivered right on time."
+          </p>
+          <div class="mt-6 pt-5 border-t border-slate-200/80 flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-pink-100 text-pink-700 font-heading font-bold text-sm flex items-center justify-center">
+              SJ
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-brand-ink text-sm">Saloni Jain</h4>
+              <p class="text-xs text-brand-muted">Wedding Design Department</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2: Rohit Gadiya -->
+        <div class="reveal delay-100 bg-brand-bg rounded-3xl p-7 border border-slate-200/80 shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all flex flex-col">
+          <div class="flex items-center gap-1 text-amber-400 mb-4" aria-label="5 out of 5 stars">
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed flex-grow">
+            "Outstanding organizational PPT decks and modern AI videos! Tejas understands how to turn complex ideas
+            into crisp, professional visuals that immediately impress any audience."
+          </p>
+          <div class="mt-6 pt-5 border-t border-slate-200/80 flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-blue-100 text-blue-700 font-heading font-bold text-sm flex items-center justify-center">
+              RG
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-brand-ink text-sm">Rohit Gadiya</h4>
+              <p class="text-xs text-brand-muted">Organizational PPT &amp; AI Videos</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3: Kalpana Jadhav -->
+        <div class="reveal delay-200 bg-brand-bg rounded-3xl p-7 border border-slate-200/80 shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all flex flex-col">
+          <div class="flex items-center gap-1 text-amber-400 mb-4" aria-label="5 out of 5 stars">
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed flex-grow">
+            "Consistent, creative, and super reliable! His VN-edited Reels and Instagram page handling brought a fresh
+            visual identity and noticeably better engagement to our page."
+          </p>
+          <div class="mt-6 pt-5 border-t border-slate-200/80 flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-rose-100 text-rose-700 font-heading font-bold text-sm flex items-center justify-center">
+              KJ
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-brand-ink text-sm">Kalpana Jadhav</h4>
+              <p class="text-xs text-brand-muted">Instagram Reels &amp; Page Handling</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Note -->
+      <div class="reveal mt-10 text-center">
+        <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-50 border border-slate-200 text-xs sm:text-sm font-medium text-brand-muted">
+          <i data-lucide="sparkles" class="w-4 h-4 text-brand-indigo"></i>
+          and many more satisfied clients across India
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT SECTION ==================== -->
+  <section id="contact" class="py-16 sm:py-24 bg-brand-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-50 text-brand-indigo text-xs font-semibold uppercase tracking-wider mb-3">
+          Get In Touch
+        </span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-ink tracking-tight">
+          Let's Work Together
+        </h2>
+        <p class="mt-3 text-brand-muted text-sm sm:text-base">
+          Have a project, wedding design need, presentation, or opportunity? Reach out directly via phone, email, or WhatsApp.
+        </p>
+      </div>
+
+      <!-- Direct Contact Cards (Centered 3-Column Grid) -->
+      <div class="reveal max-w-5xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Phone Card -->
+        <a href="tel:+917498796654" class="group flex items-center justify-between p-6 rounded-3xl bg-white border border-slate-200/80 shadow-soft hover:border-indigo-200 hover:shadow-hover hover:-translate-y-1 transition-all">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-brand-indigo flex items-center justify-center shrink-0">
+              <i data-lucide="phone" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-brand-muted">Call Me</span>
+              <span class="font-heading font-bold text-brand-ink text-base">+91 7498796654</span>
+            </div>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-5 h-5 text-slate-400 group-hover:text-brand-indigo group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"></i>
+        </a>
+
+        <!-- Email Card with Copy Button -->
+        <div class="flex items-center justify-between p-6 rounded-3xl bg-white border border-slate-200/80 shadow-soft hover:border-indigo-200 hover:shadow-hover hover:-translate-y-1 transition-all">
+          <a href="mailto:tejasbhansali01@gmail.com" class="flex items-center gap-4 min-w-0">
+            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-brand-blue flex items-center justify-center shrink-0">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <span class="block text-xs font-semibold uppercase tracking-wider text-brand-muted">Email</span>
+              <span class="block font-heading font-bold text-brand-ink text-sm truncate">tejasbhansali01@gmail.com</span>
+            </div>
+          </a>
+          <button id="copy-email-btn" type="button" title="Copy email address" aria-label="Copy email address" class="ml-2 p-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-600 hover:text-brand-indigo border border-slate-200/80 transition-colors shrink-0">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- WhatsApp Card -->
+        <a href="https://wa.me/917498796654" target="_blank" rel="noopener noreferrer" class="group sm:col-span-2 lg:col-span-1 flex items-center justify-between p-6 rounded-3xl bg-emerald-50/70 border border-emerald-200/80 shadow-soft hover:bg-emerald-50 hover:shadow-hover hover:-translate-y-1 transition-all">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shadow-sm shrink-0">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-emerald-700">WhatsApp</span>
+              <span class="font-heading font-bold text-brand-ink text-base">Chat on WhatsApp</span>
+            </div>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-5 h-5 text-emerald-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200/80 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-brand-muted">
+        &copy; 2026 <span class="font-semibold text-brand-ink">Tejas Rajendra Bhansali</span>. All rights reserved.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-5 text-sm font-medium text-brand-muted">
+        <a href="#about" class="hover:text-brand-indigo transition-colors">About</a>
+        <a href="#services" class="hover:text-brand-indigo transition-colors">Services</a>
+        <a href="#leadership" class="hover:text-brand-indigo transition-colors">Leadership</a>
+        <a href="#reviews" class="hover:text-brand-indigo transition-colors">Reviews</a>
+        <a href="#contact" class="hover:text-brand-indigo transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING BACK-TO-TOP BUTTON ==================== -->
+  <button id="back-to-top" aria-label="Back to top" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-brand-indigo text-white shadow-lg shadow-indigo-200 flex items-center justify-center opacity-0 translate-y-4 pointer-events-none hover:bg-brand-indigoDark hover:-translate-y-0.5 transition-all duration-300">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-8 left-1/2 -translate-x-1/2 translate-y-6 opacity-0 pointer-events-none z-50 px-5 py-3 rounded-full bg-slate-900 text-white text-sm font-medium shadow-xl flex items-center gap-2.5 max-w-[90vw]">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toast-message">Action completed</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // --- Toast Helper ---
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3200);
+    }
+
+    // --- Navbar Scroll Glassmorphism & Back-to-Top Visibility ---
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('back-to-top');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 30) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+
+      if (window.scrollY > 400) {
+        backToTop.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      } else {
+        backToTop.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      }
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // --- Mobile Menu Toggle ---
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIcon.classList.toggle('hidden', !isHidden);
+      closeIcon.classList.toggle('hidden', isHidden);
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+      });
+    });
+
+    // --- Typing Role Animation ---
+    const roles = [
+      'Freelance Graphic Designer',
+      'CodeClub President',
+      'GDG Campus Lead',
+      'Presentation & AI Video Creator',
+      'Social Media & Reels Strategist',
+    ];
+    const typingEl = document.getElementById('typing-text');
+    let roleIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+
+    function typeLoop() {
+      const current = roles[roleIdx];
+      if (!isDeleting) {
+        typingEl.textContent = current.slice(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === current.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 1800);
+          return;
+        }
+        setTimeout(typeLoop, 65);
+      } else {
+        typingEl.textContent = current.slice(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+          setTimeout(typeLoop, 300);
+          return;
+        }
+        setTimeout(typeLoop, 38);
+      }
+    }
+    typeLoop();
+
+    // --- Scroll Reveal Observer ---
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // --- Animated Stat Counters ---
+    const counters = document.querySelectorAll('.counter');
+    let countersStarted = false;
+
+    const counterObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !countersStarted) {
+            countersStarted = true;
+            counters.forEach((counter) => {
+              const target = parseFloat(counter.dataset.target);
+              const suffix = counter.dataset.suffix || '';
+              const decimals = parseInt(counter.dataset.decimals || '0', 10);
+              const duration = 1400;
+              const startTime = performance.now();
+
+              function update(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const value = target * eased;
+                counter.textContent = value.toFixed(decimals) + suffix;
+                if (progress < 1) {
+                  requestAnimationFrame(update);
+                } else {
+                  counter.textContent = target.toFixed(decimals) + suffix;
+                }
+              }
+              requestAnimationFrame(update);
+            });
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    if (counters.length > 0) counterObserver.observe(counters[0].closest('.grid'));
+
+    // --- Services Filter Tabs ---
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const serviceCards = document.querySelectorAll('.service-card');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+
+        filterBtns.forEach((b) => {
+          b.classList.remove('active', 'bg-brand-indigo', 'text-white', 'shadow-md', 'shadow-indigo-200');
+          b.classList.add('bg-white', 'text-brand-muted', 'border', 'border-slate-200');
+        });
+        btn.classList.add('active', 'bg-brand-indigo', 'text-white', 'shadow-md', 'shadow-indigo-200');
+        btn.classList.remove('bg-white', 'text-brand-muted', 'border', 'border-slate-200');
+
+        serviceCards.forEach((card) => {
+          const category = card.dataset.category;
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden-card');
+            requestAnimationFrame(() => {
+              card.classList.add('visible');
+            });
+          } else {
+            card.classList.add('hidden-card');
+          }
+        });
+      });
+    });
+
+    // --- Copy Email to Clipboard (iFrame-safe fallback) ---
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', () => {
+        const email = 'tejasbhansali01@gmail.com';
+        const tempInput = document.createElement('input');
+        tempInput.value = email;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('Email copied: tejasbhansali01@gmail.com');
+        } catch (err) {
+          showToast('Email: tejasbhansali01@gmail.com');
+        }
+        document.body.removeChild(tempInput);
+      });
+    }
+  </script>
+</body>
+</html>
